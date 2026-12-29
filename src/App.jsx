@@ -419,20 +419,24 @@ const [selectedCategory, setSelectedCategory] = useState('Todos');
       <main className="max-w-6xl mx-auto px-4 py-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProducts.map(product => (
-            <div key={product.id} className="bg-zinc-900/70 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col">
-              <div className="group bg-zinc-900/70 border border-zinc-800 hover:border-amber-400/60 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-amber-400/10 transition-all duration-300 rounded-2xl overflow-hidden flex flex-col">
-                <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
-                {!product.inStock && (
-                  <span className="absolute top-3 right-3 bg-red-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
-                    Agotado
-                  </span>
-                )}
-              </div>
+            <div key={product.id} className="group bg-zinc-900/70 border border-zinc-800 hover:border-amber-400/60 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-amber-400/10 transition-all duration-300 rounded-2xl overflow-hidden flex flex-col">
+              <div className="relative h-64 bg-zinc-800 overflow-hidden">
+             <img
+               src={product.image}
+               alt={product.name}
+               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+             />
+             {!product.inStock && (
+               <span className="absolute top-3 right-3 z-10 bg-red-600 text-white text-xs font-semibold px-3 py-1 rounded-full shadow-md pointer-events-none">
+                 Agotado
+               </span>
+             )}
+           </div>
               <div className="p-5 flex-1 flex flex-col">
                 <span className="text-xs text-amber-400 font-medium mb-1">{product.category}</span>
                 <h3 className="font-semibold text-lg mb-1">{product.name}</h3>
                 <p className="text-zinc-400 text-xs mb-4 flex-1">{product.description}</p>
-                <div className="group bg-zinc-900/70 border border-zinc-800 hover:border-amber-400/60 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-amber-400/10 transition-all duration-300 rounded-2xl overflow-hidden flex flex-col">
+                <div className="flex items-center justify-between pt-3 border-t border-zinc-800">
                   <span className="text-lg font-bold">{formatCOP(product.price)}</span>
                   <button
                   disabled={!product.inStock}
