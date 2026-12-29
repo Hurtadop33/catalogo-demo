@@ -82,7 +82,7 @@ export default function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [addedId, setAddedId] = useState(null);
   const [search, setSearch] = useState('');
-
+const [selectedCategory, setSelectedCategory] = useState('Todos');
   // Datos del cliente para el pedido
   const [customer, setCustomer] = useState({ name: '', city: '', address: '', payment: 'Transferencia / Nequi' });
 
