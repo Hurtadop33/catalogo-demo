@@ -80,7 +80,7 @@ export default function App() {
 
   const [cart, setCart] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [search, setSearch] = useState('');
+  const [addedId, setAddedId] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState('Todos');
 
   // Datos del cliente para el pedido
@@ -110,14 +110,16 @@ export default function App() {
 
   // Funciones de carrito
   const addToCart = (product) => {
-    setCart(prev => {
-      const exists = prev.find(item => item.id === product.id);
-      if (exists) {
-        return prev.map(item => item.id === product.id ? { ...item, qty: item.qty + 1 } : item);
-      }
-      return [...prev, { ...product, qty: 1 }];
-    });
-  };
+  setCart(prev => {
+    const exists = prev.find(item => item.id === product.id);
+    if (exists) {
+      return prev.map(item => item.id === product.id ? { ...item, qty: item.qty + 1 } : item);
+    }
+    return [...prev, { ...product, qty: 1 }];
+  });
+  setAddedId(product.id);
+  setTimeout(() => setAddedId(null), 1200);
+};
 
   const updateQty = (id, delta) => {
     setCart(prev =>
@@ -343,6 +345,10 @@ export default function App() {
   // VISTA: TIENDA PÚBLICA
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100">
+      {/* Barra de anuncios */}
+    <div className="bg-amber-400 text-zinc-950 text-center text-xs font-semibold py-2 px-4 tracking-wide">
+      Envíos gratis en compras mayores a $250.000 COP • Pago contra entrega disponible
+    </div>
       {/* Header */}
       <header className="sticky top-0 z-30 bg-zinc-950/85 backdrop-blur-md border-b border-zinc-800">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
@@ -429,18 +435,40 @@ export default function App() {
                 <div className="group bg-zinc-900/70 border border-zinc-800 hover:border-amber-400/60 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-amber-400/10 transition-all duration-300 rounded-2xl overflow-hidden flex flex-col">
                   <span className="text-lg font-bold">{formatCOP(product.price)}</span>
                   <button
-                    disabled={!product.inStock}
-                    onClick={() => addToCart(product)}
-                    className="px-4 py-2 rounded-xl text-xs font-semibold bg-white text-zinc-950 hover:bg-amber-400 disabled:bg-zinc-800 disabled:text-zinc-500 transition flex items-center gap-1"
-                  >
-                    <Plus size={14} /> Agregar
-                  </button>
+                  disabled={!product.inStock}
+                  onClick={() => addToCart(product)}
+                  className={`px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1 ${
+                    addedId === product.id
+                      ? 'bg-emerald-500 text-zinc-950'
+                      : 'bg-white text-zinc-950 hover:bg-amber-400 disabled:bg-zinc-800 disabled:text-zinc-500'
+                  }`}
+                >
+                  {addedId === product.id ? (
+                    <>
+                      <Check size={14} /> Agregado
+                    </>
+                  ) : (
+                    <>
+                      <Plus size={14} /> Agregar
+                    </>
+                  )}
+                </button>
                 </div>
               </div>
             </div>
           ))}
         </div>
       </main>
+     {/* Botón flotante de WhatsApp */}
+    <a
+      href={`https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(`Hola ${STORE_CONFIG.name}, tengo una consulta sobre una fragancia.`)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Escribir por WhatsApp"
+      className="fixed bottom-5 right-5 z-40 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 p-3.5 rounded-full shadow-lg shadow-emerald-500/30 hover:scale-110 transition-transform duration-200 flex items-center justify-center"
+    >
+      <MessageCircle size={24} />
+    </a>
 
       {/* Drawer del Carrito */}
       {isCartOpen && (
