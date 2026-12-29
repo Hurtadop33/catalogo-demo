@@ -8,7 +8,7 @@ import {
 const STORE_CONFIG = {
   name: "AURA PARFUMS",
   tagline: "Alta perfumería y fragancias árabes originales en Colombia",
-  whatsapp: "573001234567", // Cambia por tu número con código de país (57)
+  whatsapp: "573215003445", // Cambia por tu número con código de país (57)
   adminPin: "1234",         // PIN temporal para entrar al panel /admin
 };
 
